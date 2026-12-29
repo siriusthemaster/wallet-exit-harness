@@ -1,0 +1,34 @@
+{
+  "id": "residual-fresh",
+  "yul": "fixtures/yul/ResidualWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 10,
+      "value": "owner"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys"
+  }
+}

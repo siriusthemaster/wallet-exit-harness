@@ -1,0 +1,42 @@
+{
+  "id": "token-strand",
+  "yul": "fixtures/yul/TokenStrand.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    },
+    {
+      "slot": 4,
+      "value": "token"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "strands_funds": true
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  }
+}

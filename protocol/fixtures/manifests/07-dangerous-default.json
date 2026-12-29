@@ -1,0 +1,36 @@
+{
+  "id": "dangerous-default",
+  "yul": "fixtures/yul/DangerousDefault.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "default"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "not_found_by_this_harness",
+    "flags": {
+      "unusable_delegate": true,
+      "dangerous_storage": true,
+      "strands_funds": true
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "default"
+      }
+    ]
+  }
+}

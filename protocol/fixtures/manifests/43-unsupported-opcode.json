@@ -1,0 +1,30 @@
+{
+  "id": "unsupported-opcode",
+  "yul": "fixtures/yul/UnsupportedExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "inconclusive"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "admin-exit",
+  "yul": "fixtures/yul/AdminExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "admin": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_only_with_admin",
+    "flags": {
+      "stranger_can_redelegate": false,
+      "strands_funds": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminControl": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  }
+}

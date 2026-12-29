@@ -1,0 +1,46 @@
+{
+  "id": "admin-noop",
+  "yul": "fixtures/yul/PauseWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "stranger-pause",
+      "auth": "frame-claim",
+      "signer": "stranger",
+      "steps": [
+        {
+          "data": "0x8456cb59"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_with_owner_keys"
+  }
+}

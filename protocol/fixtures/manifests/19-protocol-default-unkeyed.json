@@ -1,0 +1,28 @@
+{
+  "id": "protocol-default-unkeyed",
+  "keyed": false,
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "setDelegate",
+        "dest": "next",
+        "protocol": true
+      }
+    ]
+  },
+  "expected": {
+    "classification": "inconclusive"
+  },
+  "delegate": "default",
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "setDelegate",
+        "dest": "next",
+        "protocol": true
+      }
+    ]
+  }
+}

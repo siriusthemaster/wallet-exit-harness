@@ -1,0 +1,61 @@
+{
+  "id": "proxy-swap",
+  "yul": "fixtures/yul/ProxyWallet.yul",
+  "deploy": [
+    {
+      "id": "impl",
+      "yul": "fixtures/yul/MigrateA.yul"
+    },
+    {
+      "id": "blocked",
+      "yul": "fixtures/yul/NoExit.yul"
+    }
+  ],
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    },
+    {
+      "slot": 6,
+      "value": "impl"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "swap",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0xd784d426{{blocked}}"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_only_with_admin"
+  }
+}

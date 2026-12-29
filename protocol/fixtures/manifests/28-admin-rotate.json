@@ -1,0 +1,66 @@
+{
+  "id": "admin-rotate",
+  "yul": "fixtures/yul/RotateAdmin.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "rotate",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0x2ccec6a0{{stranger}}"
+        }
+      ]
+    },
+    {
+      "id": "old-pause",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0x8456cb59"
+        }
+      ]
+    },
+    {
+      "id": "new-pause",
+      "auth": "frame-claim",
+      "signer": "stranger",
+      "steps": [
+        {
+          "data": "0x8456cb59"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_only_with_admin"
+  }
+}

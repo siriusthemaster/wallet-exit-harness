@@ -1,0 +1,32 @@
+{
+  "id": "protocol-default-keyed",
+  "keyed": true,
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "setDelegate",
+        "dest": "next",
+        "protocol": true
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "leftover_storage": true,
+      "strands_funds": false
+    }
+  },
+  "delegate": "default",
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "setDelegate",
+        "dest": "next",
+        "protocol": true
+      }
+    ]
+  }
+}

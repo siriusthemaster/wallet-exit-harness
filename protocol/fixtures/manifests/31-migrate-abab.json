@@ -1,0 +1,60 @@
+{
+  "id": "migrate-abab",
+  "yul": "fixtures/yul/MigrateA.yul",
+  "deploy": [
+    {
+      "id": "walletB",
+      "yul": "fixtures/yul/MigrateB.yul"
+    }
+  ],
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "writes": [
+    {
+      "to": "account",
+      "slot": 7,
+      "value": "wallet"
+    }
+  ],
+  "setupActions": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "walletB"
+      },
+      {
+        "call": "exit",
+        "dest": "wallet"
+      },
+      {
+        "call": "exit",
+        "dest": "walletB"
+      }
+    ]
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "not_found_by_this_harness"
+  }
+}

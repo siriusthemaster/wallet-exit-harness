@@ -1,0 +1,38 @@
+{
+  "id": "residual-namespaced",
+  "yul": "fixtures/yul/NamespacedWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "admin"
+    },
+    {
+      "slot": 1,
+      "value": 1
+    },
+    {
+      "slot": 10,
+      "value": "owner"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys"
+  }
+}

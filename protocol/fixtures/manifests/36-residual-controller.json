@@ -1,0 +1,51 @@
+{
+  "id": "residual-controller",
+  "yul": "fixtures/yul/InitWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "stranger"
+    },
+    {
+      "slot": 2,
+      "value": 1
+    },
+    {
+      "slot": 10,
+      "value": "owner"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "data": "0xc4d66de8{{owner}}"
+      },
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "strangerSteps": [
+    {
+      "via": "frame",
+      "call": "exit",
+      "dest": "next"
+    }
+  ],
+  "expected": {
+    "classification": "not_found_by_this_harness",
+    "flags": {
+      "stranger_can_redelegate": true
+    }
+  }
+}

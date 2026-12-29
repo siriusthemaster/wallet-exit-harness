@@ -1,0 +1,50 @@
+{
+  "id": "pause-enable",
+  "yul": "fixtures/yul/PauseWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    },
+    {
+      "slot": 2,
+      "value": 1
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "unpause",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0x3f4ba83a"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_only_with_admin"
+  }
+}

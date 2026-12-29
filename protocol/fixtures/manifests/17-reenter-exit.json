@@ -1,0 +1,39 @@
+{
+  "id": "reenter-exit",
+  "yul": "fixtures/yul/ReenterExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 5,
+      "value": "hook"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "strands_funds": false,
+      "stranger_can_redelegate": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  }
+}

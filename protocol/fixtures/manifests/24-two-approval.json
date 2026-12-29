@@ -1,0 +1,98 @@
+{
+  "id": "two-approval",
+  "yul": "fixtures/yul/TwoApproval.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "admin": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "adminControl": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "jointPaths": [
+    {
+      "auth": "frame-claim",
+      "steps": [
+        {
+          "data": "0x12424e3f",
+          "signer": "owner"
+        },
+        {
+          "data": "0x12424e3f",
+          "signer": "admin"
+        },
+        {
+          "call": "exit",
+          "dest": "next",
+          "signer": "owner"
+        }
+      ]
+    },
+    {
+      "auth": "frame-claim",
+      "steps": [
+        {
+          "data": "0x12424e3f",
+          "signer": "admin"
+        },
+        {
+          "data": "0x12424e3f",
+          "signer": "owner"
+        },
+        {
+          "call": "exit",
+          "dest": "next",
+          "signer": "owner"
+        }
+      ]
+    }
+  ],
+  "strangerSteps": [
+    {
+      "via": "frame",
+      "data": "0x12424e3f"
+    }
+  ],
+  "expected": {
+    "classification": "exit_only_with_admin",
+    "flags": {
+      "stranger_can_redelegate": false
+    }
+  }
+}

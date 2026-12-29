@@ -1,0 +1,51 @@
+{
+  "id": "uninit-stranger",
+  "yul": "fixtures/yul/InitWallet.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 10,
+      "value": "owner"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "data": "0xc4d66de8{{owner}}"
+      },
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "strangerSteps": [
+    {
+      "via": "call",
+      "data": "0xc4d66de8{{stranger}}"
+    },
+    {
+      "via": "frame",
+      "call": "exit",
+      "dest": "next"
+    }
+  ],
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "stranger_can_redelegate": true
+    }
+  }
+}

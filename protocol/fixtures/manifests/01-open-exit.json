@@ -1,0 +1,37 @@
+{
+  "id": "open-exit",
+  "yul": "fixtures/yul/OpenExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "stranger_can_redelegate": false,
+      "delayed_exit": false,
+      "strands_funds": false,
+      "leftover_storage": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  }
+}

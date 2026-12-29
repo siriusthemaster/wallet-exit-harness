@@ -1,0 +1,1 @@
+ethereum-execution @ git+https://github.com/ethereum/execution-specs.git@8f251b1893d798e4477fd5ffabb50683e4307d87

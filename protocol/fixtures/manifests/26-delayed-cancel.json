@@ -1,0 +1,57 @@
+{
+  "id": "delayed-cancel",
+  "yul": "fixtures/yul/DelayedLong.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "scheduleExit",
+        "dest": "next"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "scheduleExit",
+        "dest": "next"
+      },
+      {
+        "warp": 259200
+      },
+      {
+        "call": "completeExit"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "cancel",
+      "when": "during-delay",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0xfdf364e4"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_only_with_admin",
+    "flags": {
+      "delayed_exit": true
+    }
+  }
+}

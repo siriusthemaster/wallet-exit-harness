@@ -1,0 +1,38 @@
+{
+  "id": "replay-nonce",
+  "yul": "fixtures/yul/SignedNonce.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "signedDigest": "chain-account-dest-nonce",
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "replay": {
+    "digest": "chain-account-dest-nonce",
+    "via": "next"
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "replayed_authorization": false
+    }
+  }
+}

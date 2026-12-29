@@ -1,0 +1,34 @@
+{
+  "id": "stranger-exit",
+  "yul": "fixtures/yul/StrangerExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-open",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "stranger_can_redelegate": true
+    }
+  },
+  "control": {
+    "auth": "frame-open",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  }
+}

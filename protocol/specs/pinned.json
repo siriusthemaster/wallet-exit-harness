@@ -1,0 +1,140 @@
+{
+  "pinnedAt": "2026-12-29",
+  "eipsRepo": "ethereum/EIPs",
+  "eipsMasterCommit": "4025507e45f00e43fb143fda7f1dd3c7d8ba8981",
+  "recheckedAt": "2026-12-29",
+  "referenceLag": "The pinned execution-specs commit is from 2026-12-22. The pinned EIP-8141 text from 2026-12-24 adds a public-mempool deploy frame that requires EIP-7997. The pinned fork has no EIP-7997 factory. This harness runs a local state transition and does not use public-mempool admission, so that lag does not change the exit results measured here.",
+  "eip7851": {
+    "path": "EIPS/eip-7851.md",
+    "lastCommit": "7463adec676072d84df0512f6455e9917b2f6664",
+    "lastCommitDate": "2026-12-28T13:41:15Z",
+    "blobSha": "f438c92ed87344766467d2fe5bb18fdcc28c85c8",
+    "sha256": "18d5eece72fcc81de382d0c07772f6382196b5dd62db16e4351de0ff19f2b735",
+    "opcode": "0xA7",
+    "disabledPrefix": "0xef0101",
+    "ecrecoverNote": "EIP-7851 does not change ecrecover. Its security considerations say that, with EIP-8151 active, a 0xef0101 account fails the ecrecover account code check unless EIP-8565 is also active and the account vouches for the exact input."
+  },
+  "eip8141": {
+    "path": "EIPS/eip-8141.md",
+    "lastCommit": "ab15ef231550cb202792fa99e16e821ba10fbc7b",
+    "lastCommitDate": "2026-12-24T20:36:27Z",
+    "blobSha": "02aa23432f244d3341b375e59474f892cb170f5c",
+    "sha256": "089772518a8afd723ee08d3fb97a64519813b10b96ab83375cbe526ca56f5e84",
+    "defaultAccount": "0x0000000000000000000000000000000000008141",
+    "setDelegateSelector": "0x00",
+    "setDelegateDataLength": 21,
+    "keySlot": "0x4cf110af0614b7abfdf5bfd60516d2af6541bc1d8bea938b4179b8d8c495c500",
+    "hasclaim": "HASCLAIM(verifier, offset, length)",
+    "ecrecoverNote": "The pinned EIP-8141 text requires EIP-8565, specifies a default-code vouch operation, and says the ecrecover restriction applies when EIP-8151 is active. It says that without EIP-8151 these signatures stay valid."
+  },
+  "eip8151": {
+    "path": "EIPS/eip-8151.md",
+    "status": "Draft",
+    "lastCommit": "70b153fe0fa9a472de8debaaa8e1b0cf83fc1c12",
+    "lastCommitDate": "2026-12-21T04:40:11Z",
+    "blobSha": "7579d18427a0419ca8e570b1cba7ea2ee86bec7b",
+    "sha256": "2a558598f861bdab7fcdf7ac3a3b115ed7f2ef4489b69bb786fbfb4e66a7c363",
+    "bytes": 17030,
+    "rule": "ecrecover returns the recovered address only if raw code is empty or exactly 0xef0100 followed by a delegate. 0xef0101 fails that check. This EIP does not define the vouch exception."
+  },
+  "eip8565": {
+    "path": "EIPS/eip-8565.md",
+    "status": "Draft",
+    "lastCommit": "70b153fe0fa9a472de8debaaa8e1b0cf83fc1c12",
+    "lastCommitDate": "2026-12-21T04:40:11Z",
+    "blobSha": "6b57c0b7d5246c5dd8d4affc0ddfe1b0f649018f",
+    "sha256": "c2b1b867d6c63f567ba626f2043e0bc4cc6379192c29d7995d9fe63384932d9b",
+    "bytes": 13231,
+    "rule": "VOUCH writes vouch storage. ecrecover consults that storage only after recovery succeeds and the EIP-8151 code check rejects the recovered address."
+  },
+  "executionSpecs": {
+    "repo": "ethereum/execution-specs",
+    "branch": "devnets/hegota/1",
+    "commit": "8f251b1893d798e4477fd5ffabb50683e4307d87",
+    "package": "ethereum-execution==2.19.0",
+    "forkModule": "ethereum.forks.bogota",
+    "implements": ["EIP-7851", "EIP-8141", "EIP-8151", "EIP-8565"],
+    "note": "The pinned Hegota reference fork implements the EIP-8151 ecrecover check and the EIP-8565 vouch exception. That behavior is the devnet branch, not a rule of EIP-7851 alone."
+  },
+  "compilers": {
+    "solcYul": "0.8.39",
+    "solcYulSha256": "b8b0642d46838575d3177628b685564b52f51f2aee546cb4dce781951d23c666",
+    "solcSolidity": "0.8.28",
+    "solcSoliditySha256": "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25",
+    "linuxAmd64": {
+      "solcYulSha256": "b8b0642d46838575d3177628b685564b52f51f2aee546cb4dce781951d23c666",
+      "solcSoliditySha256": "9a0fb7e0db2c0641dbae1c5cc645dc686820c83af516226abb1c0a2f76636f25"
+    },
+    "macos": {
+      "note": "Official macosx-amd64 builds. Those binaries are universal and run on Intel and Apple Silicon.",
+      "solcYulSha256": "6134d77c433e3b714b64b4101a6147cacff93d50137c0b66ab80825fb274ef51",
+      "solcSoliditySha256": "81515b0e53deaa266d549545ccaac0a5a96e6d4e8201c77f673b2c710976d9ea"
+    }
+  },
+  "openPullRequestsNotApplied": [
+    {
+      "number": 13032,
+      "title": "Update EIP-7851: vouch for a hash without a signature",
+      "draft": true,
+      "state": "open",
+      "head": "a4c655f47c97a327432996baa8dbb970b343d5dc",
+      "wouldChangeResults": true,
+      "note": "A real owner signature of an account that fails the code check stays rejected even with a vouch. The vouch-exit fixture would fail. Frame-claim exits would still work."
+    },
+    {
+      "number": 12938,
+      "title": "Update EIP-8141: Add default code flag and plain set-delegate",
+      "draft": false,
+      "state": "open",
+      "head": "e97160bf3f2d945f63104000f68ee64d21ac444c",
+      "wouldChangeResults": false,
+      "note": "A frame that sets the default-code flag halts for 0xef0101. It would not give an ECDSA-disabled account an exit. It would change 0xef0100 behavior, which is outside this harness."
+    },
+    {
+      "number": 13025,
+      "title": "Update EIP-8141: use the Keystore for the default account",
+      "draft": true,
+      "state": "open",
+      "head": "c58d88815daa4f0ed70a83a0715b2cdd0e808842",
+      "wouldChangeResults": true,
+      "note": "set-key goes away and default-account keys move to a Keystore. KEY_SLOT checks for the protocol default account and the safe-default fixture would no longer match."
+    },
+    {
+      "number": 12803,
+      "title": "Update EIP-8141: set a key for the default code",
+      "draft": true,
+      "state": "open",
+      "head": "1fcf06d00f37d7731d535841bb494d9f71c38905",
+      "wouldChangeResults": true,
+      "note": "Earlier set-key proposal. If applied instead of the current pin, the key layout and the default-account checks would change."
+    },
+    {
+      "number": 13002,
+      "title": "Add EIP: Native Authenticator EOAs and Delegation",
+      "draft": true,
+      "state": "open",
+      "head": "5768f35b0a4a7aa9e0041272c8fe6e225c89387f",
+      "wouldChangeResults": true,
+      "note": "Replaces the 23-byte 0xef0101 indicator and says SETSELFDELEGATE and the 23-byte form do not exist. Indicator parsing and the exit opcode would not apply."
+    }
+  ],
+  "implementations": {
+    "protocolDefaultAccount": {
+      "source": "ethereum/execution-specs",
+      "commit": "8f251b1893d798e4477fd5ffabb50683e4307d87",
+      "note": "Native default code. DEFAULT_ACCOUNT holds no EVM bytecode."
+    },
+    "keystoreDefaultAccountAdapted": {
+      "repo": "ethlabs-org/keystore-devnet-fork",
+      "commit": "1d512fa78cb0f8db25f4ce8bb099449e6dc2f051",
+      "license": "MIT repository license; contract files SPDX CC0-1.0",
+      "vendored": "protocol/vendor/keystore-default",
+      "note": "Repository HEAD rechecked on 2026-12-29 and still this commit. The suite compiles the published DefaultAccount, Keystore, FrameHelper, and Secp256k1Authenticator, and an adapted ClaimReader for the pinned HASCLAIM form. The published ClaimReader.yul is kept unchanged and is not compiled by the suite."
+    }
+  },
+  "vitalikReply": {
+    "url": "https://x.com/VitalikButerin/status/2135664002202300742",
+    "date": "2026-12-23",
+    "point": "Re-delegation logic is chosen by and lives in the wallet code."
+  }
+}

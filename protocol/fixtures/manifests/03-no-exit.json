@@ -1,0 +1,33 @@
+{
+  "id": "no-exit",
+  "yul": "fixtures/yul/NoExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "not_found_by_this_harness",
+    "flags": {
+      "strands_funds": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "data": "0x12345678"
+      }
+    ]
+  }
+}

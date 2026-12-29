@@ -1,0 +1,11 @@
+out/
+cache/
+broadcast/
+protocol/out/
+__pycache__/
+*.pyc
+.venv/
+reports/
+*.bundle
+.secrets/
+protocol/.tools/

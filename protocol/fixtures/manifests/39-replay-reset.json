@@ -1,0 +1,52 @@
+{
+  "id": "replay-reset",
+  "yul": "fixtures/yul/SignedNonce.yul",
+  "deploy": [
+    {
+      "id": "resetWallet",
+      "yul": "fixtures/yul/ResetWallet.yul"
+    }
+  ],
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "writes": [
+    {
+      "to": "resetWallet",
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "signedDigest": "chain-account-dest-nonce",
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "replay": {
+    "digest": "chain-account-dest-nonce",
+    "via": "resetWallet",
+    "reset": true
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "replayed_authorization": true
+    }
+  }
+}

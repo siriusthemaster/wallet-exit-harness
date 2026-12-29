@@ -1,0 +1,41 @@
+{
+  "id": "delayed-exit",
+  "yul": "fixtures/yul/DelayedExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "scheduleExit",
+        "dest": "next"
+      },
+      {
+        "warp": 61
+      },
+      {
+        "call": "completeExit"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "delayed_exit": true,
+      "strands_funds": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "scheduleExit",
+        "dest": "next"
+      }
+    ]
+  }
+}

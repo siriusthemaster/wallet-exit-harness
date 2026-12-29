@@ -1,0 +1,55 @@
+{
+  "id": "admin-renounce",
+  "yul": "fixtures/yul/RotateAdmin.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "setupActions": {
+    "auth": "frame-claim",
+    "signer": "admin",
+    "steps": [
+      {
+        "data": "0x8bad0c0a"
+      }
+    ]
+  },
+  "adminActions": [
+    {
+      "id": "pause",
+      "auth": "frame-claim",
+      "signer": "admin",
+      "steps": [
+        {
+          "data": "0x8456cb59"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "classification": "exit_with_owner_keys"
+  }
+}

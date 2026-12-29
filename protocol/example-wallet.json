@@ -1,0 +1,13 @@
+{
+  "id": "example-wallet",
+  "runtimeFile": "fixtures/public/open-exit.runtime.hex",
+  "storage": [{"slot": "0x0", "value": "owner"}],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [{"data": "0xb42652e9{{next}}"}]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [{"data": "0xb42652e9{{next}}"}]
+  }
+}

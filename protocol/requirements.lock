@@ -1,0 +1,26 @@
+# Full pin of the packages installed for ethereum-execution at the harness commit.
+# ethereum-execution itself is installed from the git commit in requirements.txt.
+annotated-types==0.9.0
+cffi==2.1.1
+cryptography==45.0.7
+cytoolz==1.2.0
+eth-hash==0.8.0
+eth-typing==6.0.0
+eth-utils==6.0.0
+ethereum-rlp==0.1.7
+ethereum-types==0.4.1
+libcst==1.10.0
+mypy-extensions==1.1.0
+platformdirs==4.16.0
+py-ecc==8.0.0
+py-lean-pq==0.25.0
+pycparser==3.12
+pycryptodome==3.24.1
+pydantic==2.13.5
+pydantic-core==2.46.5
+PyYAML==6.0.1
+spec256k1==0.2.3
+toolz==1.2.0
+typing-extensions==4.15.0
+typing-inspection==0.4.5
+ethereum-execution @ git+https://github.com/ethereum/execution-specs.git@8f251b1893d798e4477fd5ffabb50683e4307d87

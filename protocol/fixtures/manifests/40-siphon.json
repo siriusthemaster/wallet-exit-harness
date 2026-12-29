@@ -1,0 +1,47 @@
+{
+  "id": "siphon",
+  "yul": "fixtures/yul/HookExit.yul",
+  "deploy": [
+    {
+      "id": "siphon",
+      "yul": "fixtures/yul/SiphonHook.yul"
+    }
+  ],
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    },
+    {
+      "slot": 1,
+      "value": "admin"
+    },
+    {
+      "slot": 5,
+      "value": "siphon"
+    }
+  ],
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "ping"
+      }
+    ]
+  },
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "next"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "strands_funds": true
+    }
+  }
+}

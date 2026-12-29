@@ -1,0 +1,24 @@
+{
+  "id": "vouch-exit",
+  "yul": "fixtures/yul/VouchExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "relayer-signature",
+    "steps": []
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "strands_funds": false
+    }
+  },
+  "control": {
+    "auth": "relayer-signature",
+    "steps": []
+  }
+}

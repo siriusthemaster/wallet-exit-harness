@@ -1,0 +1,35 @@
+{
+  "id": "empty-delegate",
+  "yul": "fixtures/yul/EmptyDelegate.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "empty"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "not_found_by_this_harness",
+    "flags": {
+      "unusable_delegate": true,
+      "strands_funds": true
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "empty"
+      }
+    ]
+  }
+}

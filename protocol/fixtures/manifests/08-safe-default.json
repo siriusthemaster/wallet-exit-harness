@@ -1,0 +1,37 @@
+{
+  "id": "safe-default",
+  "yul": "fixtures/yul/SafeDefault.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "default"
+      }
+    ]
+  },
+  "expected": {
+    "classification": "exit_with_owner_keys",
+    "flags": {
+      "unusable_delegate": false,
+      "dangerous_storage": false,
+      "leftover_storage": true,
+      "strands_funds": false
+    }
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "call": "exit",
+        "dest": "default"
+      }
+    ]
+  }
+}

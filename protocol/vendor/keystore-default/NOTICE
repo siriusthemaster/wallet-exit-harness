@@ -1,0 +1,6 @@
+Vendored from ethlabs-org/keystore-devnet-fork at commit 1d512fa78cb0f8db25f4ce8bb099449e6dc2f051.
+
+Repository license: MIT, copyright 2026 Ethlabs. See LICENSE.
+Contract files carry SPDX CC0-1.0. ClaimReader.yul and FrameHelper.yul are included as published at that commit.
+
+The published ClaimReader.yul is kept unchanged for attribution. The suite does not compile that published reader. The suite compiles ClaimReader.adapted.yul, which is an adapted reader for the pinned HASCLAIM(verifier, offset, length) form. That adapted file is labelled in the case note and is not the published code.

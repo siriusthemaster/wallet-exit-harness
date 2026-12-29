@@ -1,0 +1,25 @@
+{
+  "id": "ecrecover-exit",
+  "yul": "fixtures/yul/EcrecoverExit.yul",
+  "storage": [
+    {
+      "slot": 0,
+      "value": "owner"
+    }
+  ],
+  "owner": {
+    "auth": "relayer-signature",
+    "steps": []
+  },
+  "expected": {
+    "classification": "not_found_by_this_harness"
+  },
+  "control": {
+    "auth": "frame-claim",
+    "steps": [
+      {
+        "data": "0x12345678"
+      }
+    ]
+  }
+}
